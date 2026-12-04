@@ -10,7 +10,7 @@ export default function Shop() {
 
   return (
     <div className="shop">
-      <h1 className="shop-header">لیست خرید</h1>
+      <h1 className="shop-header">سبد خرید</h1>
       <div className="shop-list">
         {cartList.map((item, index) => (
           <div key={index} className="shop-list-index">

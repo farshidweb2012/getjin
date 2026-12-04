@@ -10,6 +10,9 @@ import { setSearchInput } from "../../Redux-tolkit/slice/sharedataSlice";
 
 
 export default function MYNavbar() {
+
+
+
   const [overlayvis, setOverlayvis] = useState(false);
   const totalQuantity = useSelector((state) => state.cart.totalQuantity);
   const showcaption = totalQuantity ? false : true;
@@ -91,7 +94,12 @@ export default function MYNavbar() {
         </Link>
         <Link className="navbar-login-link" to="/login">
           {" "}
-          ثبت نام در سایت
+          <Link className="navbar-login-link" to="/login">
+            ورود
+          </Link>/
+          <Link clasName="navbar-login-link" to="/signup">
+            ثبت نام
+          </Link>
         </Link>
       </div>
     </div>

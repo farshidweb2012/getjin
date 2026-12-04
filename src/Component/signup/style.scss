@@ -1,0 +1,214 @@
+:root {
+  --signup-primary: #111827;
+  --signup-accent: #2563eb;
+  --signup-text: #1f2937;
+  --signup-muted: #6b7280;
+  --signup-border: #d1d5db;
+  --signup-error: #dc2626;
+}
+
+.signup-container,
+.signup {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f3f4f6;
+  box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--signup-text);
+}
+
+.signup-form,
+form.signup-form,
+.signup-card {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.10);
+}
+
+.signup-form h1,
+.signup-form h2,
+.signup-card h1,
+.signup-card h2 {
+  margin: 0 0 4px;
+  color: var(--signup-primary);
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.signup-form p,
+.signup-card p {
+  margin: 0;
+  color: var(--signup-muted);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.signup-form label,
+.signup-card label {
+  margin-bottom: -8px;
+  color: var(--signup-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.signup-form input,
+.signup-card input {
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+  border: 1px solid var(--signup-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: var(--signup-primary);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.signup-form input::placeholder,
+.signup-card input::placeholder {
+  color: #9ca3af;
+}
+
+.signup-form input:focus,
+.signup-card input:focus {
+  border-color: var(--signup-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.signup-form input:invalid:not(:placeholder-shown),
+.signup-card input:invalid:not(:placeholder-shown) {
+  border-color: var(--signup-error);
+}
+
+.signup-form button,
+.signup-card button,
+.signup-btn,
+.submit-btn {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 8px;
+  margin-top: 4px;
+  background: var(--signup-accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.signup-form button:hover,
+.signup-card button:hover,
+.signup-btn:hover,
+.submit-btn:hover {
+  background: #1d4ed8;
+}
+
+.signup-form button:active,
+.signup-card button:active,
+.signup-btn:active,
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+.signup-form button:focus-visible,
+.signup-card button:focus-visible,
+.signup-form input:focus-visible,
+.signup-card input:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 2px;
+}
+
+.signup-form a,
+.signup-card a {
+  color: var(--signup-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.signup-form a:hover,
+.signup-card a:hover {
+  text-decoration: underline;
+}
+
+.error,
+.signup-error {
+  color: var(--signup-error);
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .signup-container,
+  .signup {
+    min-height: 100svh;
+    padding: 20px;
+  }
+
+  .signup-form,
+  form.signup-form,
+  .signup-card {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-container,
+  .signup {
+    min-height: 100svh;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .signup-form,
+  form.signup-form,
+  .signup-card {
+    width: 100%;
+    max-width: none;
+    padding: 24px 20px;
+    border-radius: 12px;
+  }
+
+  .signup-form h1,
+  .signup-form h2,
+  .signup-card h1,
+  .signup-card h2 {
+    font-size: clamp(24px, 8vw, 30px);
+  }
+
+  .signup-form input,
+  .signup-card input,
+  .signup-form button,
+  .signup-card button,
+  .signup-btn,
+  .submit-btn {
+    height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .signup-container,
+  .signup {
+    padding: 10px;
+  }
+
+  .signup-form,
+  form.signup-form,
+  .signup-card {
+    gap: 14px;
+    padding: 20px 16px;
+  }
+}
