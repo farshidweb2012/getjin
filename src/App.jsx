@@ -7,10 +7,11 @@ import Women from "./Component/women/Women";
 import Shop from "./Component/Shop/Shop";
 import Loign from "./Component/Login/Loign";
 import MYNavbar from "./Component/Nav/MYNavbar";
-
+import { Toaster } from "react-hot-toast";
 export default function App() {
   return (
     <div>
+      <Toaster position="top-right" />
       <MYNavbar />
       <Routes>
         <Route path="/" element={<Home />} />

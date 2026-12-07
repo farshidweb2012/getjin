@@ -6,7 +6,13 @@
   --signup-border: #d1d5db;
   --signup-error: #dc2626;
 }
-
+.form-container{
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: min(100vh,40rem);
+}
 .signup-container,
 .signup {
   min-height: 100vh;
@@ -18,6 +24,7 @@
   box-sizing: border-box;
   font-family: Inter, Arial, sans-serif;
   color: var(--signup-text);
+ 
 }
 
 .signup-form,
@@ -149,7 +156,7 @@ form.signup-form,
   color: var(--signup-error);
   font-size: 13px;
 }
-
+//////////responsive style
 @media (max-width: 768px) {
   .signup-container,
   .signup {

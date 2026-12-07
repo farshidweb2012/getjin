@@ -1,9 +1,66 @@
-import React from 'react'
-
-export default function Loign() {
-    return (
-        <div className='login'>
-        <h1>Login</h1>
+import {   useState } from "react";
+import { useNavigate } from "react-router-dom";
+ 
+export default function Login() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+ 
+  const navigate = useNavigate();
+ 
+  
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const StordedUSers = getUsersList();
+    const existingUser = StordedUSers.find(
+      (user) => user.name === username && user.password === password,
+    );
+ 
+    if (existingUser) {
+      console.log("login succefull");
+  
+      const userToken = {
+        username,
+        expTime: Date.now() + 1000 * 60 * 60 * 24 * 7,
+      };
+       
+      navigate("/");
+      const token = btoa(JSON.stringify(userToken));
+      localStorage.setItem("token", token);
+      localStorage.setItem("loggedUser", username);
+    } else {
+      console.log("username or apssword incorrect ");
+    }
+  };
+  function getUsersList() {
+    const storedusers = JSON.parse(localStorage.getItem("users") || []);
+    return storedusers;
+  }
+ 
+ 
+  return (
+    <div>
+      <form className="form" onSubmit={handleSubmit}>
+        <div className="">
+          <label htmlFor="username">username</label>{" "}
+          <input
+            type="text"
+            placeholder="...نام کاربری"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
         </div>
-    )
+        <div>
+          <label htmlFor="password"></label>
+          <input
+            placeholder="...رمز"
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+       
+        <button type="submite">ورود به سایت</button>
+      </form>
+    </div>
+  );
 }

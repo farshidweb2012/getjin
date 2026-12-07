@@ -1,4 +1,4 @@
-import React from "react";
+ 
 import "bootstrap/dist/css/bootstrap.rtl.min.css";
 import { Link } from "react-router-dom";
 import "./navbar.scss";
@@ -8,21 +8,16 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setSearchInput } from "../../Redux-tolkit/slice/sharedataSlice";
 
-
 export default function MYNavbar() {
-
-
-
   const [overlayvis, setOverlayvis] = useState(false);
   const totalQuantity = useSelector((state) => state.cart.totalQuantity);
   const showcaption = totalQuantity ? false : true;
-  const [searchinput,setInput] = useState("");
-  const dispatch =useDispatch();
-
+  const [searchinput, setInput] = useState("");
+  const dispatch = useDispatch();
 
   const handlechange = (e) => {
-   setInput(e.target.value);
-    dispatch(setSearchInput(setSearchInput))
+    setInput(e.target.value);
+    dispatch(setSearchInput(setSearchInput));
   };
 
   const showoverlay = () => {
@@ -92,15 +87,15 @@ export default function MYNavbar() {
             {totalQuantity}
           </span>
         </Link>
-        <Link className="navbar-login-link" to="/login">
-          {" "}
-          <Link className="navbar-login-link" to="/login">
+        <div className="loginsignup-links">
+          <Link style={{ textDecoration:"none"}} className="navbar-login-link" to="/login">
             ورود
-          </Link>/
-          <Link clasName="navbar-login-link" to="/signup">
+          </Link>
+          /
+          <Link style={{ textDecoration:"none"}} clasName="navbar-login-link" to="/signup">
             ثبت نام
           </Link>
-        </Link>
+        </div>
       </div>
     </div>
   );

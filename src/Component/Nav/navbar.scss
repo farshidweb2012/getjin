@@ -118,7 +118,14 @@
     padding: 1rem;
   }
 }
-
+.loginsignup-links{
+  background-color: rgb(193, 221, 193);
+  width: 10rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
 .navbar-cart-text {
   position: absolute;
   top: 1rem;

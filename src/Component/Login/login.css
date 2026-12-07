@@ -1,0 +1,143 @@
+.lf-page {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --ink: #16202e;
+  --muted: #5b6678;
+  --line: #c9d0dc;
+  --accent: #2446d6;
+  --accent-dark: #1a35ad;
+  --danger-bg: #fdeceb;
+  --danger: #a3261d;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.lf-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(22, 32, 46, 0.08);
+}
+
+.lf-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.lf-subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.lf-error {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.lf-field {
+  margin-bottom: 1rem;
+}
+
+.lf-field label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.lf-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.lf-password {
+  position: relative;
+}
+
+.lf-password input {
+  padding-right: 4.5rem;
+}
+
+.lf-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.lf-submit {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.lf-submit:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.lf-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Visible keyboard focus */
+.lf-page input:focus-visible,
+.lf-page button:focus-visible {
+  outline: 3px solid rgba(36, 70, 214, 0.45);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-submit {
+    transition: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .lf-card {
+    padding: 1.5rem;
+  }
+}
