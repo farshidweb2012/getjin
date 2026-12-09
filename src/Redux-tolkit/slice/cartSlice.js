@@ -1,9 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
+ 
 
 const initialState = {
   itemList: [],
   totalQuantity: 0,
   showCart: false,
+  isLoggedUser: false,
 };
 export const cartSlices = createSlice({
   name: "cart",
@@ -12,7 +14,7 @@ export const cartSlices = createSlice({
     addToCart: (state, action) => {
       const newItem = action.payload;
       const existingItem = state.itemList.find(
-        (item) => item.id === newItem.id
+        (item) => item.id === newItem.id,
       );
       if (existingItem) {
         existingItem.quantity++;
@@ -45,7 +47,14 @@ export const cartSlices = createSlice({
     showCart: (state) => {
       state.showCart = true;
     },
+    LoginOk: (state) => {
+      state.isLoggedUser = true;
+    },
+    LogOut: (state) => {
+      state.isLoggedUser = false;
+    },
   },
 });
-export const { addToCart, removeFromCart, showCart } = cartSlices.actions;
+export const { addToCart, removeFromCart, showCart, LoginOk, LogOut } =
+  cartSlices.actions;
 export default cartSlices.reducer;

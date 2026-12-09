@@ -1,28 +1,33 @@
-import {   useState } from "react";
+import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
- 
+import { LoginOk } from "../../Redux-tolkit/slice/cartSlice";
+
 export default function Login() {
+  //////////////////////////////////variable
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
- 
+  const isloggeduser = useSelector((state) => state.cart.isLoggedUser);
+  const dispatch = useDispatch();
+
   const navigate = useNavigate();
- 
-  
+  /////////////////////////////////////function
   const handleSubmit = (event) => {
     event.preventDefault();
     const StordedUSers = getUsersList();
     const existingUser = StordedUSers.find(
       (user) => user.name === username && user.password === password,
     );
- 
+    
     if (existingUser) {
       console.log("login succefull");
-  
+      dispatch(LoginOk());
+      console.log(isloggeduser);
       const userToken = {
         username,
         expTime: Date.now() + 1000 * 60 * 60 * 24 * 7,
       };
-       
+
       navigate("/");
       const token = btoa(JSON.stringify(userToken));
       localStorage.setItem("token", token);
@@ -35,8 +40,7 @@ export default function Login() {
     const storedusers = JSON.parse(localStorage.getItem("users") || []);
     return storedusers;
   }
- 
- 
+
   return (
     <div>
       <form className="form" onSubmit={handleSubmit}>
@@ -58,7 +62,7 @@ export default function Login() {
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
-       
+   
         <button type="submite">ورود به سایت</button>
       </form>
     </div>
