@@ -1,10 +1,9 @@
-import React from "react";
-import "./footer.scss";
 import { Link } from "react-router-dom";
+import "./footer.css";
 
 export default function Footer() {
   return (
-    <div className="footer">
+    <footer className="footer" dir="rtl">
       <div className="footer-content">
         <div className="footer-list">
           <h3>لینک های مفید</h3>
@@ -14,22 +13,33 @@ export default function Footer() {
           <Link className="footer-link" to="/men">
             مردانه
           </Link>
-          <Link className="footer-link" to="women">
+          <Link className="footer-link" to="/women">
             زنانه
           </Link>
-          <Link className="footer-link" to="login">
+          <Link className="footer-link" to="/login">
             ثبت نام در سایت
           </Link>
         </div>
+
         <div className="footer-contact">
           <h3>ارتباط با ما</h3>
-          <p>09357693431</p>
-          <p>farshid1.god@gmail.com</p>
+          <p>
+            <a href="tel:09357693431">09357693431</a>
+          </p>
+          <p>
+            <a href="mailto:farshid1.god@gmail.com">farshid1.god@gmail.com</a>
+          </p>
         </div>
+
         <div className="footer-aboutus">
           <h3>درباره ی ما</h3>
+          <p>اینجا متن درباره ی فروشگاه شما قرار می‌گیرد.</p>
         </div>
       </div>
-    </div>
+
+      <div className="footer-bottom">
+        <p>© تمامی حقوق محفوظ است</p>
+      </div>
+    </footer>
   );
 }

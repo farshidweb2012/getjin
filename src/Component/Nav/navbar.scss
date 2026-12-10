@@ -3,7 +3,9 @@
   flex: 1;
   justify-content: center;
 }
-
+* {
+  box-sizing: border-box;
+}
 .navbar {
   background-color: rgb(239, 192, 221);
   color: black;
@@ -118,7 +120,7 @@
     padding: 1rem;
   }
 }
-.loginsignup-links{
+.loginsignup-links {
   background-color: rgb(193, 221, 193);
   width: 10rem;
   display: flex;
@@ -138,4 +140,29 @@
   display: flex;
   justify-content: center;
   align-items: center;
+}
+.popUpBoxUserInfo {
+  background-color: #fff;
+  width: 7.5rem;
+  height: 6rem;
+  position: absolute;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  left: 5rem;
+}
+.userDetails {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2rem;
+  font-size: 1.2rem;
+  background-color: aqua;
+  height: 2rem;
+  color: black;
+  width: 80%;
 }

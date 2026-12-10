@@ -2,31 +2,41 @@ import "bootstrap/dist/css/bootstrap.rtl.min.css";
 import { Link } from "react-router-dom";
 import "./navbar.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCartShopping, faClose } from "@fortawesome/free-solid-svg-icons";
+import {
+  faCartShopping,
+  faClose,
+  faUser,
+  faCircleUser,
+  faRightFromBracket,
+} from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setSearchInput } from "../../Redux-tolkit/slice/sharedataSlice";
-
+import {LogOut} from "../../Redux-tolkit/slice/cartSlice"
 export default function MYNavbar() {
   const [overlayvis, setOverlayvis] = useState(false);
   const totalQuantity = useSelector((state) => state.cart.totalQuantity);
- 
-  
+  const isLoggedUser = useSelector((state) => state.cart.isLoggedUser);
+  const [isOpen, setIsOpen] = useState(false);
   const showcaption = totalQuantity ? false : true;
+  const loggedUser = localStorage.getItem("loggedUser");
+
   const [searchinput, setInput] = useState("");
   const dispatch = useDispatch();
 
   const handlechange = (e) => {
     setInput(e.target.value);
-    dispatch(setSearchInput(setSearchInput));
+    dispatch(setSearchInput(e.target.value));
   };
 
   const showoverlay = () => {
     setOverlayvis(true);
   };
+
   const closebox = () => {
     setOverlayvis(false);
   };
+
   return (
     <div className="navbar">
       <ul className="navbar-list">
@@ -76,8 +86,7 @@ export default function MYNavbar() {
             onClick={closebox}
             className="overlay-search-closeIcon"
             icon={faClose}
-          />{" "}
-          \
+          />
         </div>
         <Link className="navbar-login-link" to="/shop">
           <FontAwesomeIcon className="fa-2x" icon={faCartShopping} />
@@ -88,25 +97,48 @@ export default function MYNavbar() {
             {totalQuantity}
           </span>
         </Link>
-         
-          <div className="loginsignup-links">
-            <Link
-              style={{ textDecoration: "none" }}
-              className="navbar-login-link"
-              to="/login"
-            >
-              ورود
-            </Link>
-            /
-            <Link
-              style={{ textDecoration: "none" }}
-              clasName="navbar-login-link"
-              to="/signup"
-            >
-              ثبت نام
-            </Link>
-          </div>
-       
+
+        <div className="loginsignup-links">
+          {isLoggedUser ? (
+            <div  className="userInfoLink">
+              <FontAwesomeIcon
+                onClick={() => setIsOpen(!isOpen)}
+                icon={faUser}
+                size="2x"
+              />
+              {isOpen && (
+                <div className="popUpBoxUserInfo">
+                  <div className="userDetails" style={{}}>
+                    <FontAwesomeIcon icon={faCircleUser} />
+                    <span>{loggedUser}</span>
+                  </div>
+                  <div className="userDetails">
+                    <FontAwesomeIcon onClick={()=>dispatch(LogOut())} icon={faRightFromBracket} />
+                    <span  >خروج</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+              <Link
+                style={{ textDecoration: "none" }}
+                className="navbar-login-link"
+                to="/login"
+              >
+                ورود
+              </Link>
+              {" / "}
+              <Link
+                style={{ textDecoration: "none" }}
+                className="navbar-login-link"
+                to="/signup"
+              >
+                ثبت نام
+              </Link>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

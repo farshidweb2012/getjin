@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { LoginOk } from "../../Redux-tolkit/slice/cartSlice";
 
+import "./login.css";
+
 export default function Login() {
   //////////////////////////////////variable
   const [username, setUsername] = useState("");
@@ -18,7 +20,7 @@ export default function Login() {
     const existingUser = StordedUSers.find(
       (user) => user.name === username && user.password === password,
     );
-    
+
     if (existingUser) {
       console.log("login succefull");
       dispatch(LoginOk());
@@ -42,28 +44,28 @@ export default function Login() {
   }
 
   return (
-    <div>
+    <div className="login-container">
       <form className="form" onSubmit={handleSubmit}>
-        <div className="">
-          <label htmlFor="username">username</label>{" "}
+        <div className="form-group ">
+          <label htmlFor="username">نام کاربری:</label>{" "}
           <input
             type="text"
-            placeholder="...نام کاربری"
+            placeholder="نام کاربری"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />
         </div>
-        <div>
-          <label htmlFor="password"></label>
+        <div className="form-group ">
+          <label htmlFor="password">پسورد</label>
           <input
-            placeholder="...رمز"
+            placeholder="رمز..."
             id="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
-   
-        <button type="submite">ورود به سایت</button>
+       
+        <button className="submit-btn" type="submite">ورود به سایت</button>
       </form>
     </div>
   );
