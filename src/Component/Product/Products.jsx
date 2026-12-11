@@ -46,8 +46,7 @@ export default function Products() {
 
   return (
     <div className="products">
-      <h1 className="products-header">لیست محصولات</h1>
-
+      <h1 className="productss-header">لیست محصولات</h1>
       <div className="products-filters">
         <input
           type="text"
