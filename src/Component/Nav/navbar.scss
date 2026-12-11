@@ -97,13 +97,13 @@
 .overlay-search {
   width: 100vw;
   height: 30rem;
-
+  display: flex;
   top: 0;
   left: 0;
   position: absolute;
   background-color: rgb(152, 134, 134);
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   opacity: 0.9;
@@ -165,4 +165,9 @@
   height: 2rem;
   color: black;
   width: 80%;
+}
+.searchBtn{
+  width: 12rem;
+  height: 5rem;
+  font-size: 1.2rem;
 }

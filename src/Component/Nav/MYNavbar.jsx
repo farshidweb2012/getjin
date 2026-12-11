@@ -12,7 +12,7 @@ import {
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { setSearchInput } from "../../Redux-tolkit/slice/sharedataSlice";
-import {LogOut} from "../../Redux-tolkit/slice/cartSlice"
+import { LogOut } from "../../Redux-tolkit/slice/cartSlice";
 export default function MYNavbar() {
   const [overlayvis, setOverlayvis] = useState(false);
   const totalQuantity = useSelector((state) => state.cart.totalQuantity);
@@ -26,9 +26,12 @@ export default function MYNavbar() {
 
   const handlechange = (e) => {
     setInput(e.target.value);
-    dispatch(setSearchInput(e.target.value));
+    
+  
   };
-
+ const handleClick=()=>{
+     dispatch(setSearchInput(searchinput));
+ }
   const showoverlay = () => {
     setOverlayvis(true);
   };
@@ -75,18 +78,25 @@ export default function MYNavbar() {
           className="overlay-search"
         >
           {/*search input box */}
-          <input
-            className="navbar-login-search-overlay"
-            type="text"
-            placeholder="جستجو در سایت..."
-            onChange={handlechange}
-            value={searchinput}
-          />{" "}
-          <FontAwesomeIcon
-            onClick={closebox}
-            className="overlay-search-closeIcon"
-            icon={faClose}
-          />
+          <div style={{display:'flex',justifyContent:'center',alignItems:'center'}}>
+            {" "}
+            <input
+              className="navbar-login-search-overlay"
+              type="text"
+              placeholder="جستجو در سایت..."
+              onChange={handlechange}
+              value={searchinput}
+            />{" "}
+            <FontAwesomeIcon
+              onClick={closebox}
+              className="overlay-search-closeIcon"
+              icon={faClose}
+            />
+          </div>
+          <div>
+            {" "}
+            <button  className="searchBtn" onClick={handleClick}>جستجو</button>
+          </div>
         </div>
         <Link className="navbar-login-link" to="/shop">
           <FontAwesomeIcon className="fa-2x" icon={faCartShopping} />
@@ -100,7 +110,7 @@ export default function MYNavbar() {
 
         <div className="loginsignup-links">
           {isLoggedUser ? (
-            <div  className="userInfoLink">
+            <div className="userInfoLink">
               <FontAwesomeIcon
                 onClick={() => setIsOpen(!isOpen)}
                 icon={faUser}
@@ -113,8 +123,11 @@ export default function MYNavbar() {
                     <span>{loggedUser}</span>
                   </div>
                   <div className="userDetails">
-                    <FontAwesomeIcon onClick={()=>dispatch(LogOut())} icon={faRightFromBracket} />
-                    <span  >خروج</span>
+                    <FontAwesomeIcon
+                      onClick={() => dispatch(LogOut())}
+                      icon={faRightFromBracket}
+                    />
+                    <span>خروج</span>
                   </div>
                 </div>
               )}

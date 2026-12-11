@@ -33,7 +33,7 @@ export default function Footer() {
 
         <div className="footer-aboutus">
           <h3>درباره ی ما</h3>
-          <p>اینجا متن درباره ی فروشگاه شما قرار می‌گیرد.</p>
+          <p>َشیک پوشان محبوب جامعه</p>
         </div>
       </div>
 
